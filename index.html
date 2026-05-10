@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN AND DEVELOP - Master Computer Science & AI</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body.light-mode {
+            --bg-dark: #f8fafc;
+            --card-bg: #ffffff;
+            --text-light: #0f172a;
+            --text-muted: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(15, 23, 42, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #334155;
+            backdrop-filter: blur(10px);
+        }
+
+        body.light-mode header {
+            background-color: rgba(248, 250, 252, 0.9);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        nav a:hover { color: var(--accent-blue); }
+
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--text-muted);
+            color: var(--text-light);
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .view-page {
+            display: none;
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .view-page.active { display: block; }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-dark) 70%);
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; font-weight: 800; }
+        .hero h1 span {
+            background: linear-gradient(to right, var(--accent-blue), #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 30px auto; }
+
+        .cta-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .cta-btn:hover { transform: translateY(-2px); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+        }
+
+        body.light-mode .card {
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .card:hover { border-color: var(--accent-blue); transform: translateY(-3px); }
+        .card-icon { font-size: 40px; margin-bottom: 15px; }
+
+        .interactive-box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 750px;
+            margin: 40px auto;
+            border: 1px solid var(--accent-blue);
+        }
+
+        body.light-mode .interactive-box { background: #f1f5f9; }
+
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #475569;
+            background: rgba(0,0,0,0.2);
+            color: var(--text-light);
+        }
+
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .toggle-pw-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .server-logs {
+            background: #000000;
+            color: #4ade80;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            height: 140px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .database-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9rem; }
+        .database-table th, .database-table td { border: 1px solid #475569; padding: 8px; text-align: left; }
+        .database-table th { background-color: rgba(255,255,255,0.1); }
+
+        .action-btn {
+            padding: 4px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            color: white;
+        }
+        .btn-delete { background-color: var(--accent-red); }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #475569;
+            color: var(--text-light);
+            border-radius: 5px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .quiz-option:hover { background: rgba(56, 189, 248, 0.2); }
+        .ai-screen { background: rgba(0,0,0,0.3); padding: 15px; border-left: 4px solid var(--accent-purple); margin-top: 15px; border-radius: 4px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="switchView('home')">LEARN AND DEVELOP</div>
+        <nav>
+            <a onclick="switchView('cs')">Computer Science</a>
+            <a onclick="switchView('fullstack')">Full-Stack</a>
+            <a onclick="switchView('backend')">Back-End Hub</a>
+            <a onclick="switchView('ai')">AI Labs</a>
+            <button class="theme-btn" onclick="toggleTheme()">🌓 Mode</button>
+        </nav>
+    </header>
+
+    <!-- HOME VIEW -->
+    <div id="home" class="view-page active">
+        <section class="hero">
+            <h1>Master <span>Computers & AI</span></h1>
+            <p>The ultimate ecosystem to learn coding, systems architecture, secure backends, and artificial neural networks.</p>
+            <button class="cta-btn" onclick="switchView('cs')">Begin Core Curriculum</button>
+        </section>
+
+        <div class="grid">
+            <div class="card" onclick="switchView('cs')">
+                <div class="card-icon">💻</div>
+                <h3>Computer Science</h3>
+                <p>Hardware, binary code, logic gates, and low-level computer system architectures.</p>
+            </div>
+            <div class="card" onclick="switchView('fullstack')">
+                <div class="card-icon">🌐</div>
+                <h3>Full-Stack Dev</h3>
+                <p>Master UI styling layouts, responsive application modules, and framework scaling systems.</p>
+            </div>
+            <div class="card" onclick="switchView('backend')">
+                <div class="card-icon">⚙️</div>
+                <h3>Back-End Hub</h3>
+                <p>Build secure server endpoints, execute live database commands, and monitor system logic crypts.</p>
+            </div>
+            <div class="card" onclick="switchView('ai')">
+                <div class="card-icon">🤖</div>
+                <h3>Artificial Intelligence</h3>
+                <p>Deep neural network logic frameworks and machine learning dataset processing platforms.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPUTER SCIENCE VIEW -->
+    <div id="cs" class="view-page">
+        <div class="interactive-box" style="border-color: var(--accent-blue);">
+            <h2>💻 Computer Science Core Module</h2>
+            <p style="margin: 15px 0; color: var(--text-muted);">Test your system knowledge with this integrated interactive quiz checkpoint.</p>
+            <div id="quiz-container">
+                <p><strong>Question: What is the fundamental language base processed directly by computer hardware?</strong></p>
+                <button class="quiz-option" onclick="checkAnswer(true)">A) Binary Code (0s and 1s)</button>
+                <button class="quiz-option" onclick="checkAnswer(false)">B) HTML Page Syntax</button>
+                <button class="quiz-option" onclick="checkAnswer(false)">C) CSS Stylesheet Scripts</button>
+            </div>
+            <p id="quiz-feedback" style="margin-top: 15px; font-weight: bold;"></p>
+            <button class="cta-btn" style="margin-top: 20px;" onclick="switchView('home')">← Return Home</button>
+        </div>
+    </div>
+
+    <!-- FULL-STACK VIEW -->
+    <div id="fullstack" class="view-page">
+        <div class="interactive-box" style="border-color: #818cf8;">
+            <h2>🌐 Full-Stack Engineering Module</h2>
+            <p style="margin: 15px 0;">You are currently inspecting a combined app workspace. Front-end elements pass interactive dynamic events directly to application layers.</p>
+            <div class="ai-screen" style="border-color: #818cf8;">
+                <strong>System Pipeline Info:</strong> Complete index file structure includes CSS rules, HTML content arrays, and active state management loops.
+            </div>
+            <button class="cta-btn" style="margin-top: 20px; background: #818cf8;" onclick="switchView('home')">← Return Home</button>
+        </div>
+    </div>
+
+    <!-- BACK-END VIEW -->
+    <div id="backend" class="view-page">
+        <div class="interactive-box" style="border-color: var(--accent-green);">
+            <h2>⚙️ Server Architecture & Cryptography Lab</h2>
+            <p style="margin-bottom: 20px; color: var(--text-muted);">Process server-side operations, manage real-time databases, and view security hashing mechanisms.</p>
+            
+            <div class="form-group">
+                <label>Developer Username</label>
+                <input type="text" id="usernameInput" class="form-input" placeholder="e.g. KhadyDev">
+            </div>
+            <div class="form-group">
+                <label>Account Password (Simulated Encryption Test)</label>
+                <div class="input-wrapper">
+                    <input type="password" id="passwordInput" class="form-input" placeholder="Enter a test password">
+                    <button type="button" class="toggle-pw-btn" onclick="togglePasswordVisibility()">👁️</button>
+                </div>
+            </div>
+            <button class="cta-btn" style="background: var(--accent-green);" onclick="handlePostRequest()">Execute POST Request (Create Record)</button>
+
+            <h3 style="margin-top: 25px;">📡 Live HTTP Server Terminal Logs</h3>
+            <div class="server-logs" id="logTerminal">[SYSTEM INFO] Server online. Awaiting REST API transaction requests...</div>
+
+            <h3 style="margin-top: 25px;">🗄️ Database Records Table (`users`)</h3>
+            <table class="database-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Encrypted Hashed Password (SHA-256 Mock)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="dbRows">
+                    <tr id="row-1">
+                        <td>1</td>
+                        <td>AdminSystem</td>
+                        <td>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</td>
+                        <td><button class="action-btn btn-delete" onclick="handleDeleteRequest(1)">Delete</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="cta-btn" style="margin-top: 25px;" onclick="switchView('home')">← Return Home</button>
+        </div>
+    </div>
+
+    <!-- AI LABS VIEW -->
+    <div id="ai" class="view-page">
+        <div class="interactive-box" style="border-color: var(--accent-purple);">
+            <h2>🤖 AI Engine Neural Playground</h2>
+            <p>Simulate an immediate data validation call request against learning model nodes.</p>
+            <button class="cta-btn" style="margin-top: 15px; background: var(--accent-purple);" onclick="runAiSimulation()">Execute AI Analysis</button>
+            <div class="ai-screen" id="ai-output">System awaiting node validation process execution...</div>
+            <button class="cta-btn" style="margin-top: 20px;" onclick="switchView('home')">← Return Home</button>
+        </div>
+    </div>
+
+    <script>
+        let dbIdCounter = 2;
+        
+        function switchView(viewId) {
+            document.querySelectorAll('.view-page').forEach(page => page.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        function togglePasswordVisibility() {
+            const pwField = document.getElementById('passwordInput');
+            pwField.type = pwField.type === 'password' ? 'text' : 'password';
+        }
+
+        function checkAnswer(isCorrect) {
+            const feedback = document.getElementById('quiz-feedback');
+            if(isCorrect) {
+                feedback.innerHTML = "✨ Correct! Binary logic scales computer hardware components.";
+                feedback.style.color = "#4ade80";
+            } else {
+                feedback.innerHTML = "❌ Try again! Hint: Look for basic machine base logic elements.";
+                feedback.style.color = "#f87171";
+            }
+        }
+
+        // Mock Hash Generator function for visualization
+        function generateMockHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash << 5) - hash + str.charCodeAt(i);
+                hash |= 0;
+            }
+            return "8c6976e5b5410415bde908bd4dee" + Math.abs(hash).toString(16).padStart(8, '0');
+        }
+
+        function handlePostRequest() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const terminal = document.getElementById('logTerminal');
+            
+            if(!username || !password) {
+                terminal.innerHTML += `<br>[${new Date().toLocaleTimeString()}] <span style='color:var(--accent-red)'>[ERROR] 400 Bad Request: Form data field requirements missing.</span>`;
+                terminal.scrollTop = terminal.scrollHeight;
+                return;
+            }
+
+            const mockHash = generateMockHash(password);
+            const timestamp = new Date().toLocaleTimeString();
+            const currentId = dbIdCounter++;
+
+            // Server logging operations
+            terminal.innerHTML += `<br>[${timestamp}] RECEIVING INCOMING NETWORK PACKET...`;
+            terminal.innerHTML += `<br>[${timestamp}] POST /api/register - Payload: {"user": "${username}"}`;
+            terminal.innerHTML += `<br>[SECURITY] Plaintext password detected. Applying hash safety cipher...`;
+            terminal.innerHTML += `<br>[${timestamp}] STATUS: 201 Created. Committed securely to db rows.`;
+            terminal.scrollTop = terminal.scrollHeight;
+
+            // Appending row node structure to layout
+            const tbody = document.getElementById('dbRows');
+            const newRow = `<tr id="row-${currentId}">
+                <td>${currentId}</td>
+                <td>${username}</td>
+                <td style="font-family: monospace; font-size: 0.8rem; word-break: break-all;">${mockHash}</td>
+                <td><button class="action-btn btn-delete" onclick="handleDeleteRequest(${currentId})">Delete</button></td>
+            </tr>`;
+            tbody.innerHTML += newRow;
+
+            // Clearing working inputs
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function handleDeleteRequest(id) {
+            const terminal = document.getElementById('logTerminal');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            // 1. Log the DELETE process onto terminal
+            terminal.innerHTML += `<br>[${timestamp}] DELETE /api/users/${id} HTTP/1.1`;
+            terminal.innerHTML += `<br>[DATABASE] Query run: 'DELETE FROM users WHERE id = ${id};'`;
+            terminal.innerHTML += `<br>[${timestamp}] STATUS: 200 OK. Record wiped successfully.`;
+            terminal.scrollTop = terminal.scrollHeight;
+
+            // 2. Remove the actual UI element safely
+            const targetRow = document.getElementById(`row-${id}`);
+            if(targetRow) {
+                targetRow.remove();
+            }
+        }
+
+        function runAiSimulation() {
+            const output = document.getElementById('ai-output');
+            output.innerHTML = "<em>Processing dataset tensor matrices...</em>";
+            setTimeout(() => {
+                output.innerHTML = "<strong>System Response:</strong> Optimization loop processed successfully. Developer workspace structure verified.";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
